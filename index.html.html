@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed Hazem — Information Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --card: #14141e;
+    --border: #1e1e2e;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.05em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center; max-width: 1100px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 16px; }
+  .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.05; margin-bottom: 16px; }
+  .hero-name span { color: var(--accent); }
+  .hero-sub { color: var(--muted); font-size: 1rem; margin-bottom: 36px; line-height: 1.6; max-width: 440px; }
+  .hero-stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .stat-pill {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 20px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .stat-pill strong { color: var(--accent); font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+  .stat-pill span { font-size: 0.8rem; color: var(--muted); }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 28px; border-radius: 8px; font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; border: none; transition: all .2s;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #5a52e0; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* hexagon photo */
+  .hero-photo-wrap { display: flex; justify-content: center; align-items: center; }
+  .hex-frame {
+    width: 300px; height: 340px;
+    clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .hex-inner {
+    width: 288px; height: 328px;
+    clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+  }
+
+  /* floating shapes */
+  .shape {
+    position: absolute; border-radius: 4px;
+    background: rgba(108,99,255,0.08);
+    transform: rotate(45deg); pointer-events: none;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent2); margin-bottom: 12px; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 48px; }
+  .section-title span { color: var(--accent); }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 0.95rem; }
+  .about-text p strong { color: var(--text); }
+  .lang-chips { display: flex; gap: 10px; margin-top: 20px; }
+  .lang-chip { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 6px 16px; font-size: 0.8rem; }
+  .lang-chip span { color: var(--accent); margin-left: 6px; font-size: 0.75rem; }
+  .quote-block { border-left: 3px solid var(--accent); padding-left: 24px; }
+  .quote-block p { font-family: 'Syne', sans-serif; font-size: 1.3rem; line-height: 1.5; font-weight: 600; color: var(--text); }
+  .quote-block cite { display: block; margin-top: 12px; color: var(--muted); font-size: 0.8rem; font-style: normal; }
+
+  /* ── SKILLS ── */
+  #capabilities { background: var(--bg2); padding: 100px 48px; }
+  #capabilities > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; max-width: 1100px; margin: 0 auto; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px; transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .skill-card h3 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+  .skill-card p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { background: rgba(108,99,255,0.12); color: var(--accent); border-radius: 4px; padding: 3px 8px; font-size: 0.7rem; font-weight: 600; }
+
+  /* ── TIMELINE ── */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 48px; }
+  .tl-dot { position: absolute; left: -36px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .tl-year { font-size: 0.75rem; color: var(--accent); letter-spacing: 0.1em; font-weight: 600; margin-bottom: 6px; }
+  .tl-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; }
+  .tl-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .tl-card p { color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+
+  /* ── PROJECTS ── */
+  .projects-scroll { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 16px; scroll-snap-type: x mandatory; }
+  .projects-scroll::-webkit-scrollbar { height: 4px; }
+  .projects-scroll::-webkit-scrollbar-track { background: var(--border); }
+  .projects-scroll::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+  .proj-card {
+    min-width: 300px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; scroll-snap-align: start;
+    transition: border-color .2s, transform .2s; flex-shrink: 0;
+  }
+  .proj-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .proj-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+  .proj-body { padding: 20px; }
+  .proj-body h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+  .proj-body p { color: var(--muted); font-size: 0.8rem; line-height: 1.5; margin-bottom: 12px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ── CONNECT ── */
+  #connect { background: var(--bg2); padding: 100px 48px; }
+  #connect > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .connect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; max-width: 1100px; margin: 0 auto; }
+  .contact-info { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 36px; }
+  .ci-item { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .ci-icon { width: 40px; height: 40px; background: rgba(108,99,255,0.12); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .ci-text { font-size: 0.85rem; color: var(--muted); }
+  .ci-text strong { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 2px; }
+  .ci-text a { color: var(--muted); text-decoration: none; }
+  .ci-text a:hover { color: var(--accent); }
+  .social-row { display: flex; gap: 12px; margin-top: 8px; }
+  .soc-btn {
+    display: flex; align-items: center; gap: 8px; padding: 10px 20px;
+    border: 1px solid var(--border); border-radius: 8px; background: transparent;
+    color: var(--text); font-size: 0.82rem; font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer; text-decoration: none; transition: all .2s;
+  }
+  .soc-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group label { font-size: 0.8rem; color: var(--muted); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 16px; color: var(--text); font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.875rem; transition: border-color .2s; resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 40px 48px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.8rem;
+  }
+  footer span { color: var(--accent); }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed; bottom: 28px; right: 28px;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); color: #fff; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.1rem; transition: transform .2s;
+    z-index: 99;
+  }
+  .back-top:hover { transform: translateY(-2px); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    #home { padding: 100px 20px 60px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hex-frame { width: 200px; height: 228px; }
+    .hex-inner { width: 192px; height: 220px; }
+    section { padding: 60px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .connect-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    #capabilities { padding: 60px 20px; }
+    #connect { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MH<span>.</span>DEV</div>
+  <ul class="nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#capabilities">Skills</a></li>
+    <li><a href="#chronology">Chronology</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="home" style="padding-top:0">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div class="shape" style="width:80px;height:80px;top:18%;left:5%;opacity:.6"></div>
+    <div class="shape" style="width:48px;height:48px;top:70%;left:12%;opacity:.4"></div>
+    <div class="shape" style="width:64px;height:64px;top:30%;right:8%;opacity:.5"></div>
+    <div class="shape" style="width:96px;height:96px;top:75%;right:6%;opacity:.3"></div>
+    <div style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(108,99,255,.12) 0%,transparent 70%);top:-100px;right:-100px;pointer-events:none"></div>
+    <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,.08) 0%,transparent 70%);bottom:-80px;left:-80px;pointer-events:none"></div>
+  </div>
+
+  <div class="hero-grid" style="min-height:100vh;padding:140px 48px 80px;max-width:1100px;margin:0 auto;position:relative;z-index:1">
+    <div>
+      <p class="hero-eyebrow">Information Systems · Computer Science</p>
+      <h1 class="hero-name">Mohamed<br><span>Hazem</span></h1>
+      <p class="hero-sub">CS student at Helwan University crafting full-stack systems, elegant code, and data-driven solutions — turning theory into real software.</p>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>3+</strong><span>Languages</span></div>
+        <div class="stat-pill"><strong>5+</strong><span>Projects</span></div>
+        <div class="stat-pill"><strong>IS</strong><span>Major</span></div>
+        <div class="stat-pill"><strong>100%</strong><span>Driven</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#connect" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hex-frame">
+        <div class="hex-inner">💻</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <h2 class="section-title">Bridging Systems &amp; <span>Solutions</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm <strong>Mohamed Hazem</strong>, a Computer Science student specialising in <strong>Information Systems</strong> at Helwan University, Cairo. I build software end-to-end — from responsive UIs to robust back-end APIs and database architectures.</p>
+      <p>My toolkit spans <strong>Spring Boot, Django, JavaScript</strong>, and core CS fundamentals like OOP, design patterns, and data structures. I believe clean architecture is as important as working code.</p>
+      <p>Outside lectures, I'm solving algorithmic problems, contributing to team projects, and refining my eye for UI detail — because great software is both functional and beautiful.</p>
+      <div class="lang-chips">
+        <div class="lang-chip">Arabic<span>Native</span></div>
+        <div class="lang-chip">English<span>Fluent</span></div>
+      </div>
+    </div>
+    <div class="quote-block" style="align-self:center">
+      <p>"Good software is written twice — once in your head, once in your editor. I take both seriously."</p>
+      <cite>— Mohamed Hazem</cite>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS / CAPABILITIES -->
+<div id="capabilities">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Technical <span>Arsenal</span></h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🌐</div>
+        <h3>Front-End Development</h3>
+        <p>Crafting responsive, accessible interfaces with clean semantic markup.</p>
+        <div class="skill-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <h3>Back-End Engineering</h3>
+        <p>Building RESTful APIs and business logic with modern frameworks.</p>
+        <div class="skill-tags"><span class="tag">Spring Boot</span><span class="tag">Django</span><span class="tag">Java</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧩</div>
+        <h3>OOP & Design Patterns</h3>
+        <p>Applying SOLID principles and proven patterns to write maintainable systems.</p>
+        <div class="skill-tags"><span class="tag">OOP</span><span class="tag">SOLID</span><span class="tag">Design Patterns</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <h3>Algorithms & DS</h3>
+        <p>Strong problem-solving foundation across data structures and algorithms.</p>
+        <div class="skill-tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Algorithms</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <h3>Version Control</h3>
+        <p>Collaborative development workflows using Git and GitHub.</p>
+        <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🧠</div>
+        <h3>Soft Skills</h3>
+        <p>Detail-oriented, communicative, feedback-driven, and deadline-conscious.</p>
+        <div class="skill-tags"><span class="tag">Problem Solving</span><span class="tag">Teamwork</span><span class="tag">Communication</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHRONOLOGY -->
+<section id="chronology">
+  <p class="section-label">My Journey</p>
+  <h2 class="section-title">Professional <span>Chronology</span></h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--muted);margin-bottom:28px;text-transform:uppercase;letter-spacing:.1em">Education &amp; Training</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2021 — Present</div>
+          <div class="tl-card">
+            <h3>B.Sc. Information Systems</h3>
+            <p>Helwan University, Cairo — Faculty of Computers &amp; Information. Coursework in databases, software engineering, algorithms, logic design, and network fundamentals.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-card">
+            <h3>Spring Boot Back-End Track</h3>
+            <p>Self-directed intensive: built REST APIs, integrated JPA/Hibernate, and deployed Java microservices.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022</div>
+          <div class="tl-card">
+            <h3>Django &amp; Python Web Development</h3>
+            <p>Completed project-based learning track covering Django ORM, authentication systems, and REST APIs with DRF.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:1rem;color:var(--muted);margin-bottom:28px;text-transform:uppercase;letter-spacing:.1em">Activities &amp; Milestones</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-card">
+            <h3>Full-Stack Project Delivery</h3>
+            <p>Led a team of 3 in designing and delivering a university course registration system using Spring Boot + vanilla JS front-end.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div class="tl-year">2023</div>
+          <div class="tl-card">
+            <h3>ICPC Competitive Programming</h3>
+            <p>Participated in ICPC regional qualifiers, sharpening data structures and algorithm skills under contest pressure.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--accent2)"></div>
+          <div class="tl-year">2021</div>
+          <div class="tl-card">
+            <h3>Started CS Journey at Helwan</h3>
+            <p>Enrolled in Information Systems, immediately immersed in C++, logic design, and the foundations of computer science.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="max-width:none;padding-left:0;padding-right:0">
+  <div style="padding:0 48px;max-width:1100px;margin:0 auto">
+    <p class="section-label">What I've Built</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px">
+      <h2 class="section-title" style="margin-bottom:0">Flagship <span>Projects</span></h2>
+      <span style="color:var(--muted);font-size:0.8rem">→ scroll</span>
+    </div>
+  </div>
+  <div style="padding:0 48px">
+    <div class="projects-scroll">
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🏫</div>
+        <div class="proj-body">
+          <h3>UniReg — Course Registration System</h3>
+          <p>Full-stack university registration platform. Students enroll, drop, and view schedules; admins manage courses and capacity.</p>
+          <div class="proj-tags"><span class="tag">Spring Boot</span><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">JS</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#0d1b2a,#1b2b3b)">🛒</div>
+        <div class="proj-body">
+          <h3>ShopFlow — E-Commerce API</h3>
+          <p>RESTful Django back-end for an e-commerce store. Features auth, product catalogue, cart management, and order tracking.</p>
+          <div class="proj-tags"><span class="tag">Django</span><span class="tag">Python</span><span class="tag">DRF</span><span class="tag">PostgreSQL</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#130a2e,#1e0a3c)">📊</div>
+        <div class="proj-body">
+          <h3>DataPulse — IS Dashboard</h3>
+          <p>Interactive data dashboard for information systems analytics — visualises KPIs with charts, filters, and export functionality.</p>
+          <div class="proj-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Chart.js</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#0a1a0a,#102010)">🧮</div>
+        <div class="proj-body">
+          <h3>AlgoVault — DSA Practice Tracker</h3>
+          <p>Personal tool for tracking competitive programming solutions. Tags by category, difficulty, and time complexity.</p>
+          <div class="proj-tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">Algorithms</span></div>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1a0a0a,#2e1010)">🔐</div>
+        <div class="proj-body">
+          <h3>AuthGuard — JWT Auth Service</h3>
+          <p>Modular authentication microservice built with Spring Security. Stateless JWT with refresh tokens and role-based access control.</p>
+          <div class="proj-tags"><span class="tag">Spring Boot</span><span class="tag">JWT</span><span class="tag">Security</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<div id="connect" style="padding:100px 48px">
+  <div style="max-width:1100px;margin:0 auto">
+    <p class="section-label">Let's Talk</p>
+    <h2 class="section-title">Get in <span>Touch</span></h2>
+    <div class="connect-grid">
+      <div class="contact-info">
+        <div class="ci-item">
+          <div class="ci-icon">📞</div>
+          <div class="ci-text">
+            <strong>Phone</strong>
+            <a href="tel:+201150631066">(+20) 115 063 1066</a>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text">
+            <strong>Email</strong>
+            <a href="mailto:mhmdhazem21@gmail.com">mhmdhazem21@gmail.com</a>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text">
+            <strong>Location</strong>
+            Cairo, Egypt
+          </div>
+        </div>
+        <div style="margin-top:8px">
+          <p style="font-size:0.75rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px">Connect on Social</p>
+          <div class="social-row">
+            <a href="https://www.linkedin.com/in/mhmd-hazem-08ba55283/" target="_blank" class="soc-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:mhmdhazem21@gmail.com" class="soc-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+              Email
+            </a>
+          </div>
+        </div>
+        <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border)">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:40px;height:40px;background:rgba(108,99,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem">🎓</div>
+            <div>
+              <div style="font-weight:600;font-size:0.9rem">Helwan University</div>
+              <div style="color:var(--muted);font-size:0.78rem">B.Sc. Information Systems · 2021 – Present</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Project inquiry / Collaboration">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell me about your project, idea, or just say hello…"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="handleSend()">✉ Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Mohamed Hazem</span> — Information Systems Engineer</p>
+</footer>
+
+<!-- BACK TO TOP -->
+<button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.remove('active');
+      if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+    });
+  });
+
+  function handleSend() {
+    const btn = document.querySelector('.contact-form .btn');
+    btn.textContent = '✓ Sent!';
+    btn.style.background = 'var(--accent2)';
+    setTimeout(() => { btn.textContent = '✉ Send Message'; btn.style.background = ''; }, 3000);
+  }
+
+  // Subtle scroll-reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.skill-card, .proj-card, .tl-card').forEach(el => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
